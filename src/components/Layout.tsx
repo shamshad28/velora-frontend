@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { FolderKanban, LogOut, Settings } from 'lucide-react'
+import { ThemeToggle } from './ThemeToggle'
 import { useAuth } from '../context/authContext'
 
 export function Layout() {
@@ -54,6 +55,7 @@ export function Layout() {
           </div>
 
           <div className="topbar-right">
+            <ThemeToggle />
             {user && (
               <div className="user-chip">
                 <span className="user-name">{user.name}</span>

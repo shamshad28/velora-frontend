@@ -46,7 +46,11 @@ async function parseError(res: Response): Promise<ApiError> {
       body.fieldErrors ?? null,
     )
   } catch {
-    return new ApiError(res.status, res.statusText || `Request failed (${res.status})`)
+    const message =
+      res.status === 502 || res.status === 504
+        ? 'Backend server is unreachable (502 Bad Gateway). Make sure velora-backend is running on port 8080.'
+        : res.statusText || `Request failed (${res.status})`
+    return new ApiError(res.status, message)
   }
 }
 

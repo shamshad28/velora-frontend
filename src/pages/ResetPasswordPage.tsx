@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { authApi } from '../api/auth'
 import { formatApiError } from '../api/client'
+import { ThemeToggle } from '../components/ThemeToggle'
 
 export function ResetPasswordPage() {
   const [params] = useSearchParams()
@@ -34,7 +35,10 @@ export function ResetPasswordPage() {
     <div className="auth-shell">
       <div className="auth-card">
         <div className="auth-header">
-          <span className="brand-mark">V</span>
+          <div className="auth-brand-row">
+            <span className="brand-mark">V</span>
+            <ThemeToggle />
+          </div>
           <h1>Choose a new password</h1>
           <p className="muted">Enter a new password of at least 8 characters.</p>
         </div>

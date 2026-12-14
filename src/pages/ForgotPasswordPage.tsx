@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { authApi } from '../api/auth'
 import { formatApiError } from '../api/client'
+import { ThemeToggle } from '../components/ThemeToggle'
 
 export function ForgotPasswordPage() {
   const [tenantSlug, setTenantSlug] = useState('')
@@ -32,7 +33,10 @@ export function ForgotPasswordPage() {
     <div className="auth-shell">
       <div className="auth-card">
         <div className="auth-header">
-          <span className="brand-mark">V</span>
+          <div className="auth-brand-row">
+            <span className="brand-mark">V</span>
+            <ThemeToggle />
+          </div>
           <h1>Reset your password</h1>
           <p className="muted">Enter your workspace slug and email to receive a reset link.</p>
         </div>

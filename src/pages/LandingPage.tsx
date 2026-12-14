@@ -1,5 +1,6 @@
 import { Link, Navigate } from 'react-router-dom'
 import { Check, FolderKanban, Lock, UploadCloud } from 'lucide-react'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { useAuth } from '../context/authContext'
 
 export function LandingPage() {
@@ -22,6 +23,7 @@ export function LandingPage() {
           </Link>
 
           <div className="topbar-right">
+            <ThemeToggle />
             <Link to="/login" className="btn btn-ghost btn-sm">
               Sign in
             </Link>

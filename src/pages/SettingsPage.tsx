@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router-dom'
 import { formatApiError } from '../api/client'
 import { tenantApi } from '../api/tenant'
+import { ThemeSelector } from '../components/ThemeToggle'
 import { useAuth } from '../context/authContext'
 
 export function SettingsPage() {
@@ -91,6 +92,14 @@ export function SettingsPage() {
           </button>
         </div>
       </form>
+
+      <section className="card stack-md" style={{ maxWidth: 560 }}>
+        <div>
+          <h2 className="card-title">Appearance</h2>
+          <p className="muted">Choose your preferred color mode or match your system setting.</p>
+        </div>
+        <ThemeSelector />
+      </section>
     </div>
   )
 }

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { authApi } from '../api/auth'
 import { formatApiError } from '../api/client'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { useAuth } from '../context/authContext'
 
 export function LoginPage() {
@@ -40,7 +41,10 @@ export function LoginPage() {
     <div className="auth-shell">
       <div className="auth-card">
         <div className="auth-header">
-          <span className="brand-mark">V</span>
+          <div className="auth-brand-row">
+            <span className="brand-mark">V</span>
+            <ThemeToggle />
+          </div>
           <h1>Sign in to Velora</h1>
           <p className="muted">Enter your workspace slug and account credentials.</p>
         </div>

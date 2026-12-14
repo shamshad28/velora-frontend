@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { authApi } from '../api/auth'
 import { formatApiError } from '../api/client'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { useAuth } from '../context/authContext'
 
 function slugify(value: string): string {
@@ -61,7 +62,10 @@ export function RegisterPage() {
     <div className="auth-shell">
       <div className="auth-card">
         <div className="auth-header">
-          <span className="brand-mark">V</span>
+          <div className="auth-brand-row">
+            <span className="brand-mark">V</span>
+            <ThemeToggle />
+          </div>
           <h1>Create your agency portal</h1>
           <p className="muted">Set up a branded client workspace in seconds.</p>
         </div>

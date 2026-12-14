@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { authApi } from '../api/auth'
 import { formatApiError } from '../api/client'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { useAuth } from '../context/authContext'
 
 export function AcceptInvitePage() {
@@ -37,7 +38,10 @@ export function AcceptInvitePage() {
     <div className="auth-shell">
       <div className="auth-card">
         <div className="auth-header">
-          <span className="brand-mark">V</span>
+          <div className="auth-brand-row">
+            <span className="brand-mark">V</span>
+            <ThemeToggle />
+          </div>
           <h1>Accept project invitation</h1>
           <p className="muted">
             Set your name and password to view your project, tasks, and files. If you already have an

@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light dark;
   --bg: #f8fafc;
   --surface: #ffffff;
   --surface-muted: #f1f5f9;
@@ -9,21 +10,156 @@
   --text-subtle: #64748b;
   --accent: #1d4ed8;
   --accent-hover: #1e40af;
+  --accent-solid: #1d4ed8;
+  --accent-solid-hover: #1e40af;
   --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --on-accent: #ffffff;
   --danger: #b91c1c;
+  --danger-solid: #b91c1c;
+  --danger-solid-hover: #991b1b;
   --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --on-danger: #ffffff;
   --success: #15803d;
   --success-soft: #f0fdf4;
+  --success-border: #bbf7d0;
   --warn: #b45309;
   --warn-soft: #fffbeb;
+  --brand-mark-bg: #0f172a;
+  --brand-mark-fg: #ffffff;
+  --status-todo: #64748b;
+  --status-progress: #d97706;
+  --status-done: #16a34a;
+  --focus-ring: rgba(29, 78, 216, 0.14);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   --radius: 10px;
   --radius-sm: 6px;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  accent-color: var(--accent);
+  scrollbar-color: var(--border-strong) transparent;
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #131c31;
+  --surface-muted: #1e293b;
+  --border: #263348;
+  --border-strong: #3b4c66;
+  --text: #f1f5f9;
+  --text-muted: #a8b6c8;
+  --text-subtle: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --accent-soft: #172554;
+  --accent-border: #1e40af;
+  --on-accent: #ffffff;
+  --danger: #f87171;
+  --danger-solid: #dc2626;
+  --danger-solid-hover: #b91c1c;
+  --danger-soft: #2c151b;
+  --danger-border: #7f1d1d;
+  --on-danger: #ffffff;
+  --success: #4ade80;
+  --success-soft: #0f291e;
+  --success-border: #166534;
+  --warn: #fbbf24;
+  --warn-soft: #2b2111;
+  --brand-mark-bg: #f1f5f9;
+  --brand-mark-fg: #0f172a;
+  --status-todo: #94a3b8;
+  --status-progress: #fbbf24;
+  --status-done: #4ade80;
+  --focus-ring: rgba(96, 165, 250, 0.25);
+  --shadow: 0 1px 3px rgba(2, 6, 23, 0.45);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-muted: #1e293b;
+    --border: #263348;
+    --border-strong: #3b4c66;
+    --text: #f1f5f9;
+    --text-muted: #a8b6c8;
+    --text-subtle: #94a3b8;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-solid: #2563eb;
+    --accent-solid-hover: #1d4ed8;
+    --accent-soft: #172554;
+    --accent-border: #1e40af;
+    --on-accent: #ffffff;
+    --danger: #f87171;
+    --danger-solid: #dc2626;
+    --danger-solid-hover: #b91c1c;
+    --danger-soft: #2c151b;
+    --danger-border: #7f1d1d;
+    --on-danger: #ffffff;
+    --success: #4ade80;
+    --success-soft: #0f291e;
+    --success-border: #166534;
+    --warn: #fbbf24;
+    --warn-soft: #2b2111;
+    --brand-mark-bg: #f1f5f9;
+    --brand-mark-fg: #0f172a;
+    --status-todo: #94a3b8;
+    --status-progress: #fbbf24;
+    --status-done: #4ade80;
+    --focus-ring: rgba(96, 165, 250, 0.25);
+    --shadow: 0 1px 3px rgba(2, 6, 23, 0.45);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(#f8fafc, #0b1120);
+    --surface: light-dark(#ffffff, #131c31);
+    --surface-muted: light-dark(#f1f5f9, #1e293b);
+    --border: light-dark(#e2e8f0, #263348);
+    --border-strong: light-dark(#cbd5e1, #3b4c66);
+    --text: light-dark(#0f172a, #f1f5f9);
+    --text-muted: light-dark(#475569, #a8b6c8);
+    --text-subtle: light-dark(#64748b, #94a3b8);
+    --accent: light-dark(#1d4ed8, #60a5fa);
+    --accent-hover: light-dark(#1e40af, #93c5fd);
+    --accent-solid: light-dark(#1d4ed8, #2563eb);
+    --accent-solid-hover: light-dark(#1e40af, #1d4ed8);
+    --accent-soft: light-dark(#eff6ff, #172554);
+    --accent-border: light-dark(#bfdbfe, #1e40af);
+    --on-accent: #ffffff;
+    --danger: light-dark(#b91c1c, #f87171);
+    --danger-solid: light-dark(#b91c1c, #dc2626);
+    --danger-solid-hover: light-dark(#991b1b, #b91c1c);
+    --danger-soft: light-dark(#fef2f2, #2c151b);
+    --danger-border: light-dark(#fecaca, #7f1d1d);
+    --on-danger: #ffffff;
+    --success: light-dark(#15803d, #4ade80);
+    --success-soft: light-dark(#f0fdf4, #0f291e);
+    --success-border: light-dark(#bbf7d0, #166534);
+    --warn: light-dark(#b45309, #fbbf24);
+    --warn-soft: light-dark(#fffbeb, #2b2111);
+    --brand-mark-bg: light-dark(#0f172a, #f1f5f9);
+    --brand-mark-fg: light-dark(#ffffff, #0f172a);
+    --status-todo: light-dark(#64748b, #94a3b8);
+    --status-progress: light-dark(#d97706, #fbbf24);
+    --status-done: light-dark(#16a34a, #4ade80);
+    --focus-ring: light-dark(rgba(29, 78, 216, 0.14), rgba(96, 165, 250, 0.25));
+    --shadow-color: light-dark(rgba(15, 23, 42, 0.05), rgba(2, 6, 23, 0.45));
+    --shadow: 0 1px 2px var(--shadow-color);
+  }
 }
 
 *,
@@ -107,8 +243,8 @@ a:hover {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: var(--text);
-  color: #fff;
+  background: var(--brand-mark-bg);
+  color: var(--brand-mark-fg);
   font-weight: 700;
   font-size: 0.95rem;
   display: inline-flex;
@@ -197,7 +333,7 @@ a:hover {
 .role-badge.admin {
   background: var(--accent-soft);
   color: var(--accent);
-  border-color: #bfdbfe;
+  border-color: var(--accent-border);
 }
 
 .role-badge.client {
@@ -414,7 +550,7 @@ a:hover {
 .textarea:focus,
 .select-sm:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .select-sm {
@@ -460,12 +596,12 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: #fff;
+  background: var(--accent-solid);
+  color: var(--on-accent);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
+  background: var(--accent-solid-hover);
 }
 
 .btn-ghost {
@@ -479,8 +615,12 @@ a:hover {
 }
 
 .btn-danger {
-  background: var(--danger);
-  color: #fff;
+  background: var(--danger-solid);
+  color: var(--on-danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-solid-hover);
 }
 
 .btn-sm {
@@ -520,13 +660,13 @@ a:hover {
 
 .alert-error {
   background: var(--danger-soft);
-  border-color: #fecaca;
+  border-color: var(--danger-border);
   color: var(--danger);
 }
 
 .alert-success {
   background: var(--success-soft);
-  border-color: #bbf7d0;
+  border-color: var(--success-border);
   color: var(--success);
 }
 
@@ -631,9 +771,9 @@ a:hover {
   border-radius: 999px;
 }
 
-.status-dot.todo { background: #64748b; }
-.status-dot.in_progress { background: #d97706; }
-.status-dot.done { background: #16a34a; }
+.status-dot.todo { background: var(--status-todo); }
+.status-dot.in_progress { background: var(--status-progress); }
+.status-dot.done { background: var(--status-done); }
 
 .kanban-list {
   display: flex;
@@ -763,7 +903,7 @@ a:hover {
 
 .invite-link-box {
   background: var(--accent-soft);
-  border: 1px solid #bfdbfe;
+  border: 1px solid var(--accent-border);
   border-radius: var(--radius-sm);
   padding: 0.85rem;
   display: flex;
@@ -927,4 +1067,71 @@ a:hover {
 .pricing-featured {
   border-color: var(--accent);
 }
+
+/* Auth header theme row & Theme controls */
+.auth-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.theme-toggle {
+  white-space: nowrap;
+}
+
+.theme-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.theme-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.theme-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: calc(var(--radius-sm) - 2px);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.theme-option:hover {
+  color: var(--text);
+}
+
+.theme-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.theme-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.theme-option.is-active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
 
