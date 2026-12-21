@@ -10,8 +10,9 @@ export function Layout() {
   const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null)
 
   const handleLogout = () => {
+    const loginPath = tenant?.slug ? `/w/${tenant.slug}/login` : '/login'
     logout()
-    navigate('/login')
+    navigate(loginPath)
   }
 
   const brandName = tenant?.name || 'Velora'

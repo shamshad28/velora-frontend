@@ -1,11 +1,17 @@
 import { useState, type FormEvent } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { authApi } from '../api/auth'
 import { formatApiError } from '../api/client'
-import { ThemeToggle } from '../components/ThemeToggle'
+import { usePublicTenant } from '../api/usePublicTenant'
+import { BrandedAuthHeader } from '../components/BrandedAuthHeader'
 import { useAuth } from '../context/authContext'
 
 export function AcceptInvitePage() {
+  const { tenantSlug: paramSlug } = useParams<{ tenantSlug?: string }>()
+  const brandedSlug = paramSlug?.trim().toLowerCase() ?? ''
+  const isBranded = Boolean(brandedSlug)
+  const branding = usePublicTenant(brandedSlug)
+
   const [params] = useSearchParams()
   const { setSession } = useAuth()
   const navigate = useNavigate()
@@ -37,17 +43,12 @@ export function AcceptInvitePage() {
   return (
     <div className="auth-shell">
       <div className="auth-card">
-        <div className="auth-header">
-          <div className="auth-brand-row">
-            <span className="brand-mark">V</span>
-            <ThemeToggle />
-          </div>
-          <h1>Accept project invitation</h1>
-          <p className="muted">
-            Set your name and password to view your project, tasks, and files. If you already have an
-            account in this workspace, enter your existing password.
-          </p>
-        </div>
+        <BrandedAuthHeader
+          branding={branding}
+          branded={isBranded}
+          title={isBranded ? `Join ${branding.name}` : 'Accept project invitation'}
+          subtitle="Set your name and password to view your project, tasks, and files. If you already have an account in this workspace, enter your existing password."
+        />
 
         <form className="stack-md" onSubmit={handleSubmit}>
           {error && <div className="alert alert-error">{error}</div>}
@@ -108,7 +109,7 @@ export function AcceptInvitePage() {
 
         <div className="auth-footer">
           <span>Already accepted?</span>
-          <Link to="/login">Sign in</Link>
+          <Link to={isBranded ? `/w/${brandedSlug}/login` : '/login'}>Sign in</Link>
         </div>
       </div>
     </div>

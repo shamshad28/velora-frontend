@@ -57,6 +57,11 @@ export interface TenantResponse {
   logoUrl: string | null
 }
 
+export interface PublicTenantResponse {
+  name: string
+  logoUrl: string | null
+}
+
 export interface UpdateTenantRequest {
   name: string
   logoUrl: string | null

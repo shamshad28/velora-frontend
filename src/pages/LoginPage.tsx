@@ -1,11 +1,17 @@
 import { useState, type FormEvent } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { authApi } from '../api/auth'
 import { formatApiError } from '../api/client'
-import { ThemeToggle } from '../components/ThemeToggle'
+import { usePublicTenant } from '../api/usePublicTenant'
+import { BrandedAuthHeader } from '../components/BrandedAuthHeader'
 import { useAuth } from '../context/authContext'
 
 export function LoginPage() {
+  const { tenantSlug: paramSlug } = useParams<{ tenantSlug?: string }>()
+  const brandedSlug = paramSlug?.trim().toLowerCase() ?? ''
+  const isBranded = Boolean(brandedSlug)
+  const branding = usePublicTenant(brandedSlug)
+
   const { user, setSession } = useAuth()
   const navigate = useNavigate()
   const [tenantSlug, setTenantSlug] = useState('')
@@ -18,13 +24,15 @@ export function LoginPage() {
     return <Navigate to="/projects" replace />
   }
 
+  const effectiveSlug = isBranded ? brandedSlug : tenantSlug.trim().toLowerCase()
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setSubmitting(true)
     setError(null)
     try {
       const auth = await authApi.login({
-        tenantSlug: tenantSlug.trim().toLowerCase(),
+        tenantSlug: effectiveSlug,
         email: email.trim(),
         password,
       })
@@ -40,32 +48,36 @@ export function LoginPage() {
   return (
     <div className="auth-shell">
       <div className="auth-card">
-        <div className="auth-header">
-          <div className="auth-brand-row">
-            <span className="brand-mark">V</span>
-            <ThemeToggle />
-          </div>
-          <h1>Sign in to Velora</h1>
-          <p className="muted">Enter your workspace slug and account credentials.</p>
-        </div>
+        <BrandedAuthHeader
+          branding={branding}
+          branded={isBranded}
+          title={isBranded ? `Sign in to ${branding.name}` : 'Sign in to Velora'}
+          subtitle={
+            isBranded
+              ? 'Enter your account credentials for this workspace.'
+              : 'Enter your workspace slug and account credentials.'
+          }
+        />
 
         <form className="stack-md" onSubmit={handleSubmit}>
           {error && <div className="alert alert-error">{error}</div>}
 
-          <div className="field">
-            <label className="field-label" htmlFor="login-slug">
-              Workspace slug
-            </label>
-            <input
-              id="login-slug"
-              className="input"
-              placeholder="acme-studio"
-              value={tenantSlug}
-              onChange={(e) => setTenantSlug(e.target.value)}
-              required
-              autoFocus
-            />
-          </div>
+          {!isBranded && (
+            <div className="field">
+              <label className="field-label" htmlFor="login-slug">
+                Workspace slug
+              </label>
+              <input
+                id="login-slug"
+                className="input"
+                placeholder="acme-studio"
+                value={tenantSlug}
+                onChange={(e) => setTenantSlug(e.target.value)}
+                required
+                autoFocus
+              />
+            </div>
+          )}
 
           <div className="field">
             <label className="field-label" htmlFor="login-email">
@@ -79,6 +91,7 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              autoFocus={isBranded}
             />
           </div>
 
@@ -103,8 +116,14 @@ export function LoginPage() {
         </form>
 
         <div className="auth-footer">
-          <Link to="/forgot-password">Forgot password?</Link>
-          <Link to="/register">Create a workspace</Link>
+          <Link to={isBranded ? `/w/${brandedSlug}/forgot-password` : '/forgot-password'}>
+            Forgot password?
+          </Link>
+          {isBranded ? (
+            <Link to="/login">Use another workspace</Link>
+          ) : (
+            <Link to="/register">Create a workspace</Link>
+          )}
         </div>
       </div>
     </div>

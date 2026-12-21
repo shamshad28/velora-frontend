@@ -1,5 +1,5 @@
 import { apiFetch } from './client'
-import type { TenantResponse, UpdateTenantRequest, UserResponse } from './types'
+import type { PublicTenantResponse, TenantResponse, UpdateTenantRequest, UserResponse } from './types'
 
 export const tenantApi = {
   me(): Promise<UserResponse> {
@@ -8,6 +8,10 @@ export const tenantApi = {
 
   listUsers(): Promise<UserResponse[]> {
     return apiFetch<UserResponse[]>('/api/users')
+  },
+
+  getPublicTenant(slug: string): Promise<PublicTenantResponse> {
+    return apiFetch<PublicTenantResponse>(`/api/tenant/public/${encodeURIComponent(slug.trim().toLowerCase())}`)
   },
 
   getTenant(): Promise<TenantResponse> {
