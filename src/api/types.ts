@@ -1,4 +1,4 @@
-export type Role = 'TENANT_ADMIN' | 'CLIENT'
+  export type Role = 'TENANT_ADMIN' | 'CLIENT'
 
 export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'DONE'
 
